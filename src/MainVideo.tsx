@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Sequence, useCurrentFrame } from 'remotion';
 import { SnowBackground } from './components/SnowBackground';
+import { SubtitleBar } from './components/SubtitleBar';
 import { Scene1Chaos } from './scenes/Scene1Chaos';
 import { Scene2LostWakeup } from './scenes/Scene2LostWakeup';
 import { Scene3Mutex } from './scenes/Scene3Mutex';
@@ -100,6 +101,9 @@ export const MainVideo: React.FC = () => {
       >
         <Scene6CTA />
       </Sequence>
+
+      {/* Legenda fixa na base segura para narração e leitura rápida */}
+      <SubtitleBar />
     </AbsoluteFill>
   );
 };

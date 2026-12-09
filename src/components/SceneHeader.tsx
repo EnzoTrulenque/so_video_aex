@@ -35,14 +35,14 @@ export const SceneHeader: React.FC<SceneHeaderProps> = ({
     <div
       style={{
         position: 'absolute',
-        top: SAFE_AREA.top + 10,
-        left: SAFE_AREA.horizontal,
-        right: SAFE_AREA.horizontal,
+        top: SAFE_AREA.top,
+        left: SAFE_AREA.left,
+        right: SAFE_AREA.right,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         textAlign: 'center',
-        gap: 14,
+        gap: 12,
         transform: `translateY(${translateY}px)`,
         opacity,
         zIndex: 40,

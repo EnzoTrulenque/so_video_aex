@@ -179,13 +179,13 @@ export const Scene6CTA: React.FC = () => {
 
   return (
     <AbsoluteFill>
-      {/* Top Pulsing Golden "?" Hero Badge (inside safe zone >= 280px) */}
+      {/* Top Pulsing Golden "?" Hero Badge (inside safe zone, shifted up/left) */}
       <div
         style={{
           position: 'absolute',
-          top: SAFE_AREA.top + 18,
-          left: 0,
-          right: 0,
+          top: SAFE_AREA.top + 8,
+          left: SAFE_AREA.left,
+          right: SAFE_AREA.right,
           display: 'flex',
           justifyContent: 'center',
           zIndex: 25,
@@ -224,12 +224,12 @@ export const Scene6CTA: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 535,
-          left: SAFE_AREA.horizontal - 10,
-          right: SAFE_AREA.horizontal - 10,
+          top: 445,
+          left: SAFE_AREA.left,
+          right: SAFE_AREA.right,
           display: 'flex',
           flexDirection: 'row',
-          gap: 18,
+          gap: 16,
           zIndex: 15,
         }}
       >
@@ -327,18 +327,18 @@ export const Scene6CTA: React.FC = () => {
         />
       </div>
 
-      {/* Main CTA Headline (strictly inside safe zone <= 1600px) */}
+      {/* Main CTA Headline (above fixed SubtitleBar) */}
       <div
         style={{
           position: 'absolute',
-          top: 1030,
-          left: SAFE_AREA.horizontal,
-          right: SAFE_AREA.horizontal,
+          top: 930,
+          left: SAFE_AREA.left,
+          right: SAFE_AREA.right,
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           textAlign: 'center',
-          gap: 24,
+          gap: 20,
           transform: `translateY(${interpolate(textPop, [0, 1], [35, 0])}px)`,
           opacity: interpolate(textPop, [0, 0.7], [0, 1], {
             extrapolateRight: 'clamp',

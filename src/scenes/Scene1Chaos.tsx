@@ -16,7 +16,7 @@ import {
 } from '../components/Props';
 import { SceneHeader } from '../components/SceneHeader';
 import { WorkbenchBuffer } from '../components/WorkbenchBuffer';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { COLORS, FONT_FAMILY, STAGE_SHIFT } from '../theme';
 
 const COLLISION_FRAME = 145;
 
@@ -145,10 +145,10 @@ export const Scene1Chaos: React.FC = () => {
         fontSize={52}
       />
 
-      {/* Main Workshop Stage with collision shake */}
+      {/* Main Workshop Stage with collision shake + shifted up/left for social UI */}
       <AbsoluteFill
         style={{
-          transform: `translate(${shakeX.toFixed(1)}px, ${shakeY.toFixed(1)}px)`,
+          transform: `translate(${(STAGE_SHIFT.x + shakeX).toFixed(1)}px, ${(STAGE_SHIFT.y + shakeY).toFixed(1)}px)`,
         }}
       >
         {/* Floor horizon accent line */}
@@ -370,13 +370,12 @@ export const Scene1Chaos: React.FC = () => {
           <div
             style={{
               position: 'absolute',
-              top: 1365,
+              top: 1320,
               left: 0,
               right: 0,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: 14,
               transform: `scale(${interpolate(badgePop, [0, 1], [0.5, 1])})`,
               opacity: interpolate(badgePop, [0, 0.6], [0, 1], {
                 extrapolateRight: 'clamp',
@@ -390,24 +389,13 @@ export const Scene1Chaos: React.FC = () => {
               color={COLORS.white}
               fontSize={38}
               style={{
-                padding: '16px 34px',
+                padding: '14px 34px',
                 boxShadow: `0 0 36px ${COLORS.dangerGlow}, 0 14px 32px rgba(0,0,0,0.45)`,
               }}
             >
-              <WarningTriangle size={46} />
+              <WarningTriangle size={44} />
               <span>Condição de Corrida</span>
             </BadgePill>
-
-            <div
-              style={{
-                fontFamily: FONT_FAMILY,
-                fontSize: 27,
-                fontWeight: 700,
-                color: COLORS.textSoft,
-              }}
-            >
-              Os dois mexem na bancada ao mesmo tempo!
-            </div>
           </div>
         )}
       </AbsoluteFill>

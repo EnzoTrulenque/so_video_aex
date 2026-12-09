@@ -14,10 +14,11 @@ import {
   GiftBox,
   GiftSack,
   WarningTriangle,
+  WorkshopChair,
 } from '../components/Props';
 import { SceneHeader } from '../components/SceneHeader';
 import { BufferSlotItem, WorkbenchBuffer } from '../components/WorkbenchBuffer';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { COLORS, FONT_FAMILY, STAGE_SHIFT } from '../theme';
 
 // Timeline milestones (local frames 0..840)
 const SLOWMO_START = 175;
@@ -262,9 +263,9 @@ export const Scene2LostWakeup: React.FC = () => {
         <div
           style={{
             position: 'absolute',
-            top: 475,
-            left: 0,
-            right: 0,
+            top: 395,
+            left: 44,
+            right: 145,
             display: 'flex',
             justifyContent: 'center',
             opacity: slowMoOpacity,
@@ -275,7 +276,7 @@ export const Scene2LostWakeup: React.FC = () => {
             bg="rgba(15, 23, 42, 0.92)"
             borderColor={COLORS.mutex}
             color={COLORS.mutexLight}
-            fontSize={24}
+            fontSize={23}
           >
             <svg width="24" height="24" viewBox="0 0 24 24">
               <circle
@@ -294,6 +295,12 @@ export const Scene2LostWakeup: React.FC = () => {
         </div>
       )}
 
+      {/* Shifted Workshop Stage */}
+      <AbsoluteFill
+        style={{
+          transform: `translate(${STAGE_SHIFT.x}px, ${STAGE_SHIFT.y}px)`,
+        }}
+      >
       {/* Floor Line */}
       <div
         style={{
@@ -307,6 +314,30 @@ export const Scene2LostWakeup: React.FC = () => {
             'linear-gradient(90deg, transparent 0%, #334155 18%, #334155 82%, transparent 100%)',
         }}
       />
+
+      {/* Producer Wooden Chair (Left) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 1136,
+          left: 96,
+          zIndex: 8,
+        }}
+      >
+        <WorkshopChair size={136} facing="right" />
+      </div>
+
+      {/* Consumer Wooden Chair (Right, beside Gift Sack) */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 1136,
+          left: 782,
+          zIndex: 8,
+        }}
+      >
+        <WorkshopChair size={136} facing="left" />
+      </div>
 
       {/* Workbench Buffer */}
       <div
@@ -357,7 +388,7 @@ export const Scene2LostWakeup: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 1020,
+          top: producerPose === 'slump' ? 1044 : 1020,
           left: producerX - 105,
           zIndex: 12,
         }}
@@ -381,7 +412,7 @@ export const Scene2LostWakeup: React.FC = () => {
       <div
         style={{
           position: 'absolute',
-          top: 1020,
+          top: consumerSlumped ? 1044 : 1020,
           left: consumerX - 105,
           zIndex: 12,
         }}
@@ -551,66 +582,6 @@ export const Scene2LostWakeup: React.FC = () => {
         </svg>
       )}
 
-      {/* Contextual Bottom Caption during Beats 1–3 */}
-      {frame < PADLOCK_DROP_FRAME && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 1375,
-            left: 80,
-            right: 80,
-            display: 'flex',
-            justifyContent: 'center',
-            zIndex: 25,
-          }}
-        >
-          {frame < SLOWMO_START && (
-            <BadgePill
-              bg="rgba(30, 41, 59, 0.9)"
-              borderColor={COLORS.consumer}
-              color={COLORS.text}
-              fontSize={27}
-            >
-              <span>Bancada vazia (0/4) ➔ Embrulhador vai cochilar</span>
-            </BadgePill>
-          )}
-
-          {frame >= SLOWMO_START && frame < SLOWMO_END && (
-            <BadgePill
-              bg="rgba(30, 41, 59, 0.92)"
-              borderColor={COLORS.mutex}
-              color={COLORS.mutexLight}
-              fontSize={26}
-            >
-              <span>Sino toca antes dele dormir ➔ Sinal ignorado!</span>
-            </BadgePill>
-          )}
-
-          {frame >= SLOWMO_END && frame < REJECT5_FRAME && (
-            <BadgePill
-              bg="rgba(30, 41, 59, 0.9)"
-              borderColor={COLORS.producer}
-              color={COLORS.text}
-              fontSize={26}
-            >
-              <span>Embrulhador dormiu! Fabricante enche a bancada...</span>
-            </BadgePill>
-          )}
-
-          {frame >= REJECT5_FRAME && (
-            <BadgePill
-              bg="rgba(127, 29, 29, 0.9)"
-              borderColor={COLORS.danger}
-              color={COLORS.white}
-              fontSize={27}
-            >
-              <WarningTriangle size={34} />
-              <span>5º presente não cabe! Fabricante dorme também!</span>
-            </BadgePill>
-          )}
-        </div>
-      )}
-
       {/* DEADLOCK OVERLAY: Dimmer + Giant Gray Padlock + Banner */}
       {frame >= PADLOCK_DROP_FRAME && (
         <>
@@ -639,13 +610,13 @@ export const Scene2LostWakeup: React.FC = () => {
           <div
             style={{
               position: 'absolute',
-              top: 1335,
+              top: 1320,
               left: 0,
               right: 0,
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: 14,
+              gap: 12,
               transform: `scale(${interpolate(deadlockBannerPop, [0, 1], [0.55, 1])})`,
               opacity: interpolate(deadlockBannerPop, [0, 0.6], [0, 1], {
                 extrapolateRight: 'clamp',
@@ -657,33 +628,19 @@ export const Scene2LostWakeup: React.FC = () => {
               bg="rgba(127, 29, 29, 0.95)"
               borderColor={COLORS.danger}
               color={COLORS.white}
-              fontSize={44}
+              fontSize={38}
               style={{
-                padding: '16px 42px',
+                padding: '14px 36px',
                 boxShadow: `0 0 42px ${COLORS.dangerGlow}, 0 18px 40px rgba(0,0,0,0.55)`,
               }}
             >
-              <WarningTriangle size={48} />
-              <span>DEADLOCK</span>
+              <WarningTriangle size={42} />
+              <span>DEADLOCK • Natal Travado!</span>
             </BadgePill>
-
-            <div
-              style={{
-                padding: '8px 26px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(15, 23, 42, 0.92)',
-                border: '2px solid #64748B',
-                fontFamily: FONT_FAMILY,
-                fontSize: 30,
-                fontWeight: 800,
-                color: '#E2E8F0',
-              }}
-            >
-              Natal Travado! Os dois dormindo para sempre.
-            </div>
           </div>
         </>
       )}
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

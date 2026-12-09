@@ -15,11 +15,19 @@ export const VIDEO = {
 } as const;
 
 export const SAFE_AREA = {
-  top: 280,
-  bottom: 320,
-  horizontal: 64,
-  height: 1920 - 280 - 320, // 1320
-  width: 1080 - 64 * 2, // 952
+  top: 210,
+  bottom: 410,
+  left: 44,
+  right: 145,
+  horizontal: 56,
+  height: 1920 - 210 - 410, // 1300
+  width: 1080 - 44 - 145, // 891
+} as const;
+
+/** Slight upward & leftward shift so TikTok/Reels right-side & bottom UI never covers content */
+export const STAGE_SHIFT = {
+  x: -44,
+  y: -110,
 } as const;
 
 export const COLORS = {

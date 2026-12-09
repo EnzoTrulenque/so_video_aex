@@ -113,10 +113,10 @@ const ClassicCardFrame: React.FC<{
     <div
       style={{
         position: 'absolute',
-        top: 430,
-        left: '50%',
-        width: 890,
-        height: 1090,
+        top: 368,
+        left: 'calc(50% - 44px)',
+        width: 860,
+        height: 950,
         transform: `translateX(calc(-50% + ${translateX.toFixed(1)}px))`,
         opacity,
         borderRadius: 38,
@@ -126,7 +126,7 @@ const ClassicCardFrame: React.FC<{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
-        padding: '32px 36px 36px',
+        padding: '26px 30px 28px',
         overflow: 'hidden',
       }}
     >
@@ -136,9 +136,9 @@ const ClassicCardFrame: React.FC<{
       {/* Card Title */}
       <div
         style={{
-          marginTop: 22,
+          marginTop: 16,
           fontFamily: FONT_FAMILY,
-          fontSize: 48,
+          fontSize: 44,
           fontWeight: 900,
           color: COLORS.text,
           letterSpacing: '-0.02em',
@@ -154,7 +154,7 @@ const ClassicCardFrame: React.FC<{
           position: 'relative',
           flex: 1,
           width: '100%',
-          marginTop: 18,
+          marginTop: 14,
           borderRadius: 26,
           backgroundColor: 'rgba(15, 23, 42, 0.65)',
           border: `2px solid ${COLORS.border}`,
@@ -359,7 +359,7 @@ const Card1ReadersWriters: React.FC = () => {
           style={{
             position: 'absolute',
             top: 378,
-            left: interpolate(writerEnter, [0, 1], [860, 410]) - 105,
+            left: interpolate(writerEnter, [0, 1], [860, 400]) - 105,
             zIndex: 15,
           }}
         >
@@ -374,32 +374,6 @@ const Card1ReadersWriters: React.FC = () => {
           />
         </div>
       )}
-
-      {/* Bottom Status Pill inside Card */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 34,
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          zIndex: 22,
-        }}
-      >
-        <BadgePill
-          bg="rgba(15, 23, 42, 0.94)"
-          borderColor={isLocked ? COLORS.mutex : COLORS.empty}
-          color={isLocked ? COLORS.mutexLight : COLORS.emptyLight}
-          fontSize={25}
-        >
-          <span>
-            {isLocked
-              ? 'Escritor edita sozinho ➔ Leitores esperam fora'
-              : '3 Leitores leem a Lista juntos ao mesmo tempo!'}
-          </span>
-        </BadgePill>
-      </div>
     </ClassicCardFrame>
   );
 };
@@ -412,11 +386,11 @@ const Card2Philosophers: React.FC = () => {
   const RESOLVE_FRAME = 78;
   const isDeadlockPhase = frame < RESOLVE_FRAME;
 
-  const cx = 408;
-  const cy = 368;
-  const tableR = 136;
-  const elfOrbitR = 235;
-  const forkOrbitR = 166;
+  const cx = 398;
+  const cy = 352;
+  const tableR = 132;
+  const elfOrbitR = 228;
+  const forkOrbitR = 162;
 
   // 5 Elves placed symmetrically around the round Christmas feast table
   const elfColors = [
@@ -618,37 +592,6 @@ const Card2Philosophers: React.FC = () => {
           </div>
         );
       })}
-
-      {/* Bottom Status Pill */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 34,
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          zIndex: 22,
-        }}
-      >
-        <BadgePill
-          bg={
-            isDeadlockPhase
-              ? 'rgba(127, 29, 29, 0.94)'
-              : 'rgba(15, 23, 42, 0.94)'
-          }
-          borderColor={isDeadlockPhase ? COLORS.danger : COLORS.empty}
-          color={COLORS.white}
-          fontSize={25}
-        >
-          {isDeadlockPhase && <WarningTriangle size={30} />}
-          <span>
-            {isDeadlockPhase
-              ? 'Cada um puxa 1 garfo ➔ Todos travam!'
-              : '2 não-vizinhos comem felizes sem travar!'}
-          </span>
-        </BadgePill>
-      </div>
     </ClassicCardFrame>
   );
 };
@@ -904,28 +847,6 @@ const Card3SleepingBarber: React.FC = () => {
           />
         </div>
       )}
-
-      {/* Bottom Status Pill */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 34,
-          left: 0,
-          right: 0,
-          display: 'flex',
-          justifyContent: 'center',
-          zIndex: 22,
-        }}
-      >
-        <BadgePill
-          bg="rgba(15, 23, 42, 0.94)"
-          borderColor={COLORS.mutex}
-          color={COLORS.mutexLight}
-          fontSize={24}
-        >
-          <span>Barbeiro acorda só com cliente • Mutex protege a fila!</span>
-        </BadgePill>
-      </div>
     </ClassicCardFrame>
   );
 };

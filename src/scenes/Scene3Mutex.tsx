@@ -12,7 +12,7 @@ import { MutexGate, MutexGateState } from '../components/MutexGate';
 import { BadgePill, GiftBox, GiftSack, GoldenKey } from '../components/Props';
 import { SceneHeader } from '../components/SceneHeader';
 import { BufferSlotItem, WorkbenchBuffer } from '../components/WorkbenchBuffer';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { COLORS, FONT_FAMILY, STAGE_SHIFT } from '../theme';
 
 // Local timeline (0..540)
 const P_TAKE_KEY_START = 55;
@@ -214,6 +214,12 @@ export const Scene3Mutex: React.FC = () => {
         fontSize={52}
       />
 
+      {/* Shifted Workshop Stage */}
+      <AbsoluteFill
+        style={{
+          transform: `translate(${STAGE_SHIFT.x}px, ${STAGE_SHIFT.y}px)`,
+        }}
+      >
       {/* Top Visual Rule Indicator Pill */}
       <div
         style={{
@@ -424,39 +430,7 @@ export const Scene3Mutex: React.FC = () => {
           <GoldenKey size={72} glow />
         </div>
       )}
-
-      {/* Bottom Step Explanation Pill (Safe Area) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1370,
-          left: 72,
-          right: 72,
-          display: 'flex',
-          justifyContent: 'center',
-          zIndex: 30,
-        }}
-      >
-        <BadgePill
-          bg="rgba(15, 23, 42, 0.92)"
-          borderColor={stepColor}
-          color={COLORS.text}
-          fontSize={27}
-          style={{ padding: '14px 30px' }}
-        >
-          <span
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: '50%',
-              backgroundColor: stepColor,
-              display: 'inline-block',
-              flexShrink: 0,
-            }}
-          />
-          <span>{stepText}</span>
-        </BadgePill>
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

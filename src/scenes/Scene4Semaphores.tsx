@@ -13,7 +13,7 @@ import { BadgePill, GiftSack, GoldenKey } from '../components/Props';
 import { SceneHeader } from '../components/SceneHeader';
 import { SemaphoreBoard } from '../components/SemaphoreBoard';
 import { BufferSlotItem, WorkbenchBuffer } from '../components/WorkbenchBuffer';
-import { COLORS, FONT_FAMILY } from '../theme';
+import { COLORS, FONT_FAMILY, STAGE_SHIFT } from '../theme';
 
 // Producer timeline (local frames 0..660)
 const P_TOKEN_START = 95;
@@ -281,6 +281,12 @@ export const Scene4Semaphores: React.FC = () => {
         fontSize={48}
       />
 
+      {/* Shifted Workshop Stage */}
+      <AbsoluteFill
+        style={{
+          transform: `translate(${STAGE_SHIFT.x}px, ${STAGE_SHIFT.y + 15}px)`,
+        }}
+      >
       {/* Twin Christmas Token Scoreboards */}
       <div
         style={{
@@ -536,39 +542,7 @@ export const Scene4Semaphores: React.FC = () => {
           <GoldenKey size={64} glow />
         </div>
       )}
-
-      {/* Bottom Status Pill (Safe Area) */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 1412,
-          left: 64,
-          right: 64,
-          display: 'flex',
-          justifyContent: 'center',
-          zIndex: 30,
-        }}
-      >
-        <BadgePill
-          bg="rgba(15, 23, 42, 0.92)"
-          borderColor={statusColor}
-          color={COLORS.text}
-          fontSize={26}
-          style={{ padding: '14px 28px' }}
-        >
-          <span
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: '50%',
-              backgroundColor: statusColor,
-              display: 'inline-block',
-              flexShrink: 0,
-            }}
-          />
-          <span>{statusText}</span>
-        </BadgePill>
-      </div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };

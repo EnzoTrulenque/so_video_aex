@@ -321,6 +321,55 @@ export const WarningTriangle: React.FC<WarningTriangleProps> = ({ size = 44 }) =
   </svg>
 );
 
+export interface WorkshopChairProps {
+  size?: number;
+  facing?: 'right' | 'left';
+  style?: React.CSSProperties;
+}
+
+export const WorkshopChair: React.FC<WorkshopChairProps> = ({
+  size = 132,
+  facing = 'left',
+  style,
+}) => {
+  const flip = facing === 'left' ? -1 : 1;
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="-65 -65 130 130"
+      style={{ overflow: 'visible', ...style }}
+    >
+      <g transform={`scale(${flip}, 1)`}>
+        {/* Floor shadow */}
+        <ellipse cx="0" cy="54" rx="38" ry="7" fill="rgba(0,0,0,0.35)" />
+        {/* Back leg */}
+        <rect x="-32" y="10" width="12" height="44" rx="5" fill={COLORS.woodDark} />
+        {/* Front leg */}
+        <rect x="20" y="12" width="12" height="42" rx="5" fill={COLORS.woodMid} />
+        {/* Crossbar */}
+        <rect x="-24" y="34" width="48" height="8" rx="4" fill={COLORS.woodDark} />
+        {/* Backrest post & slat */}
+        <rect x="-34" y="-52" width="14" height="68" rx="6" fill={COLORS.woodMid} />
+        <rect x="-36" y="-44" width="18" height="24" rx="6" fill={COLORS.woodTop} />
+        {/* Seat base */}
+        <rect x="-34" y="4" width="70" height="14" rx="7" fill={COLORS.woodTop} />
+        {/* Cozy red Christmas cushion */}
+        <rect x="-28" y="-5" width="58" height="12" rx="6" fill="#DC2626" />
+        <rect
+          x="-22"
+          y="-3"
+          width="46"
+          height="4"
+          rx="2"
+          fill="#F87171"
+          opacity="0.5"
+        />
+      </g>
+    </svg>
+  );
+};
+
 export interface BadgePillProps {
   children: React.ReactNode;
   color?: string;
